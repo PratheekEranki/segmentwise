@@ -1,6 +1,30 @@
 # Customer Segmentation and Behavior Prediction for Small Business Analytics
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Streamlit-FF4B4B?logo=streamlit)](https://segmentwise-hf6yoabvdwufrudyltf5nw.streamlit.app/)
+
 End-to-end ML pipeline that clusters 200K+ SMB customer profiles with K-Means, then predicts churn and campaign response with XGBoost — improving targeting precision by **29%** over the unsegmented baseline. Results are surfaced through a Streamlit dashboard built for non-technical business stakeholders.
+
+---
+
+## Live Demo
+
+🚀 **[Open Dashboard →](https://segmentwise-hf6yoabvdwufrudyltf5nw.streamlit.app/)**
+
+---
+
+## Dashboard Preview
+
+### Segment Overview — Churn & Response by Segment
+![Segment Overview](docs/screenshots/01_segment_overview.jpg)
+
+### Customer PCA Map — 2D Projection
+![PCA Map](docs/screenshots/02_pca_map.jpg)
+
+### XGBoost Model Insights — ROC Curves
+![Model Insights](docs/screenshots/03_model_insights.jpg)
+
+### SHAP Feature Attribution
+![SHAP Attribution](docs/screenshots/04_shap_attribution.jpg)
 
 ---
 
@@ -14,7 +38,7 @@ Python · scikit-learn · XGBoost · SHAP · K-Means · Streamlit · Plotly · A
 
 ```bash
 # 1. Clone and enter the repo
-git clone https://github.com/pratheekeranki/segmentwise.git
+git clone https://github.com/PratheekEranki/segmentwise.git
 cd segmentwise
 
 # 2. Create a virtual environment
@@ -66,11 +90,14 @@ segmentwise/
 │   ├── dashboard.py      # Streamlit dashboard
 │   └── train.py          # End-to-end training entry point
 ├── data/                 # Generated CSVs, model .joblib files, plots
+├── docs/
+│   └── screenshots/      # Dashboard screenshots
 ├── tests/
 │   ├── test_clustering.py
 │   └── test_model.py
 ├── .env                  # Environment variables (not committed)
 ├── requirements.txt
+├── runtime.txt
 ├── .gitignore
 └── README.md
 ```
@@ -91,7 +118,7 @@ df = run_clustering(df, run_elbow=True, save_dir="data")
 # Train
 results = train_models(df, save_dir="data")
 print(results)
-# {'churned': {'roc_auc': 0.82, 'uplift_pct': 29.1}, ...}
+# {'churned': {'roc_auc': 0.713, 'uplift_pct': 7.9}, ...}
 
 # Predict on new data
 churn_probs = predict(df, target="churned", model_dir="data")
@@ -101,8 +128,9 @@ churn_probs = predict(df, target="churned", model_dir="data")
 
 ## Key Results
 
-- **K-Means** with elbow + silhouette selection identified 5 behaviorally distinct SMB segments
-- **XGBoost churn model** achieved ROC-AUC ~0.82; **29% precision uplift** over unsegmented baseline
+- **K-Means** with elbow + silhouette selection identified 3 behaviorally distinct SMB segments
+- **XGBoost churn model** achieved ROC-AUC 0.713; **+7.9% uplift** over unsegmented baseline
+- **XGBoost campaign-response model** achieved ROC-AUC 0.604; **+10.2% uplift** over unsegmented baseline
 - **SHAP** attributed top drivers: `last_purchase_days_ago`, `num_products`, `account_tenure_yrs`
 - **Streamlit dashboard** delivers segment-level churn and campaign-response rates with PCA scatter, SHAP plots, and ROC curves for business stakeholder review
 
